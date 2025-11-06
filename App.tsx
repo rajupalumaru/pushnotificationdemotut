@@ -51,12 +51,14 @@ function App() {
     try {
       await messaging().registerDeviceForRemoteMessages();
       const deviceToken = await messaging().getToken();
-      const API_BASE = 'https://<your-free-server-domain>'; // e.g. https://yourapp.onrender.com
-      await fetch(`${API_BASE}/sendOtp`, {
+      console.log("deviceToken**", deviceToken);
+      const API_BASE = 'https://pushnotificationdemotut-6n1m.onrender.com';// http://localhost:3000//https://pushnotificationdemotut-6n1m.onrender.com
+      const response = await fetch(`${API_BASE}/sendOtp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ deviceToken })
       });
+      console.log("res**", response);
       Alert.alert('OTP Sent', 'Check your notification panel for the OTP.');
     } catch (e: any) {
       Alert.alert('Error', e?.message ?? 'Failed to send OTP');
@@ -66,7 +68,7 @@ function App() {
   const verifyOtp = async () => {
     try {
       const deviceToken = await messaging().getToken();
-      const API_BASE = 'https://<your-free-server-domain>'; // e.g. https://yourapp.onrender.com
+      const API_BASE = 'https://pushnotificationdemotut-6n1m.onrender.com'; // e.g. https://yourapp.onrender.com
       const res = await fetch(`${API_BASE}/verifyOtp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
